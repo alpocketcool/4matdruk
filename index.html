@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4Matka PRINT — Partner Produkcyjny WallStory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — zgodność z AlPocket / CORE FIELD ENGINE
+═══════════════════════════════════════════════════ */
+:root {
+  --bg:        #0d1117;
+  --bg2:       #161b22;
+  --bg3:       #1c2432;
+  --bg4:       #212936;
+  --border:    #30363d;
+  --border2:   #3d4451;
+  --accent:    #f0a500;
+  --accent-dim:#b37800;
+  --accent-bg: rgba(240,165,0,.07);
+  --accent-bg2:rgba(240,165,0,.13);
+  --text:      #e6edf3;
+  --text2:     #8b949e;
+  --text3:     #6e7681;
+  --green:     #10b981;
+  --green-bg:  rgba(16,185,129,.08);
+  --red:       #ef4444;
+  --red-bg:    rgba(239,68,68,.08);
+  --blue:      #3b82f6;
+  --r:         6px;
+  --rl:        10px;
+  --mono:      'JetBrains Mono', monospace;
+  --sans:      'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════════════ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(13,17,23,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.topbar-logo {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.topbar-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.topbar-module {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .05em;
+}
+
+.progress-track {
+  width: 80px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width .4s ease;
+}
+
+/* ═══════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════ */
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+/* ═══════════════════════════════════════════════════
+   SIDEBAR NAV
+═══════════════════════════════════════════════════ */
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 28px 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sidebar-section {
+  padding: 0 20px;
+  margin-bottom: 8px;
+}
+
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 0 8px;
+  margin-bottom: 6px;
+  margin-top: 20px;
+  display: block;
+}
+
+.sidebar-label:first-child {
+  margin-top: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .15s;
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: var(--bg3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.nav-item.active {
+  background: var(--accent-bg2);
+  color: var(--accent);
+  border-color: rgba(240,165,0,.3);
+}
+
+.nav-item.done {
+  color: var(--green);
+}
+
+.nav-item.done .nav-num {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: rgba(16,185,129,.3);
+}
+
+.nav-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text3);
+  background: var(--bg3);
+  transition: all .15s;
+}
+
+.nav-item.active .nav-num {
+  background: var(--accent-bg2);
+  color: var(--accent);
+  border-color: rgba(240,165,0,.4);
+}
+
+/* ═══════════════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════════════ */
+.content {
+  padding: 40px 48px 80px;
+  max-width: 860px;
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: var(--mono);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.hero-title span {
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  letter-spacing: .06em;
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════════ */
+.form-section {
+  margin-bottom: 52px;
+  scroll-margin-top: 80px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-bg2);
+  border: 1px solid rgba(240,165,0,.25);
+  border-radius: 5px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.section-info {}
+
+.section-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 28px;
+}
+
+/* ═══════════════════════════════════════════════════
+   FORM GRID & FIELDS
+═══════════════════════════════════════════════════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.col-span-2 { grid-column: span 2; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-label .req {
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: -2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 10px 14px;
+  transition: border-color .15s, background .15s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg3);
+  box-shadow: 0 0 0 3px rgba(240,165,0,.08);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text3);
+}
+
+input:valid:not(:placeholder-shown) {
+  border-color: rgba(16,185,129,.4);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e7681' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+select option {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════
+   CHECKBOXES & RADIO — CUSTOM
+═══════════════════════════════════════════════════ */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.check-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .12s;
+  user-select: none;
+}
+
+.check-item:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+.check-item input[type="checkbox"],
+.check-item input[type="radio"] {
+  display: none;
+}
+
+.check-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border2);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .12s;
+  background: var(--bg3);
+}
+
+.check-item.radio-item .check-box {
+  border-radius: 50%;
+}
+
+.check-box svg {
+  opacity: 0;
+  transition: opacity .1s;
+}
+
+.check-item input:checked ~ .check-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-item input:checked ~ .check-box svg {
+  opacity: 1;
+}
+
+.check-item:has(input:checked) {
+  border-color: rgba(240,165,0,.4);
+  background: var(--accent-bg);
+}
+
+.check-item:has(input:checked) .check-label {
+  color: var(--text);
+}
+
+.check-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: color .12s;
+}
+
+/* ═══════════════════════════════════════════════════
+   MACHINE TABLE
+═══════════════════════════════════════════════════ */
+.machine-table-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  overflow: hidden;
+}
+
+.machine-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.machine-table thead {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+}
+
+.machine-table thead th {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.machine-table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.machine-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.machine-table tbody td {
+  padding: 6px 6px;
+}
+
+.machine-table tbody td:first-child { padding-left: 14px; }
+.machine-table tbody td:last-child  { padding-right: 14px; }
+
+.machine-table input {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.machine-table input:focus {
+  background: var(--bg3);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.machine-table input::placeholder { color: var(--text3); }
+
+.machine-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: transparent;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--sans);
+  width: 100%;
+  text-align: left;
+  transition: all .12s;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+}
+
+.machine-add-row:hover { background: var(--bg3); color: var(--accent); }
+
+.machine-add-row svg { flex-shrink: 0; }
+
+.machine-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 4px;
+  border-radius: 3px;
+  display: flex;
+  transition: color .12s;
+}
+
+.machine-remove:hover { color: var(--red); }
+
+/* ═══════════════════════════════════════════════════
+   FILE UPLOAD
+═══════════════════════════════════════════════════ */
+.upload-zone {
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--rl);
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .15s;
+  background: var(--bg2);
+  position: relative;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+.upload-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.upload-text {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+
+.upload-hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.upload-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.upload-thumb {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ═══════════════════════════════════════════════════
+   INPUT WITH PREFIX
+═══════════════════════════════════════════════════ */
+.input-group {
+  display: flex;
+}
+
+.input-prefix {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: var(--r) 0 0 var(--r);
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.input-group input {
+  border-radius: 0 var(--r) var(--r) 0;
+}
+
+.input-group input:focus {
+  box-shadow: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   INLINE RADIO TABS
+═══════════════════════════════════════════════════ */
+.radio-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.radio-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: all .12s;
+  user-select: none;
+}
+
+.radio-tab input { display: none; }
+
+.radio-tab:hover { border-color: var(--border2); color: var(--text); }
+
+.radio-tab:has(input:checked) {
+  background: var(--accent-bg2);
+  border-color: rgba(240,165,0,.4);
+  color: var(--accent);
+}
+
+.radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radio-tab:has(input:checked) .radio-dot::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════
+   TAGS / BADGES
+═══════════════════════════════════════════════════ */
+.field-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ═══════════════════════════════════════════════════
+   NOTICE
+═══════════════════════════════════════════════════ */
+.notice {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--rl) var(--rl) 0;
+  padding: 18px 24px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.notice strong {
+  color: var(--text);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════
+   SUBMIT
+═══════════════════════════════════════════════════ */
+.submit-wrap {
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.submit-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.submit-info p {
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+
+.submit-info p + p { margin-top: 6px; }
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--r);
+  border: none;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.submit-btn:hover { opacity: .88; transform: translateY(-1px); }
+.submit-btn:active { transform: translateY(0); }
+
+.submit-btn svg { flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════════════
+   SUCCESS STATE
+═══════════════════════════════════════════════════ */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(13,17,23,.97);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px;
+}
+
+.success-overlay.show { display: flex; }
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--green-bg);
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: var(--green);
+}
+
+.success-title {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.success-desc {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.success-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════════════ */
+.gap-12 { display: flex; flex-direction: column; gap: 12px; }
+.gap-16 { display: flex; flex-direction: column; gap: 16px; }
+.gap-20 { display: flex; flex-direction: column; gap: 20px; }
+
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+
+.text-accent { color: var(--accent); }
+.text-muted  { color: var(--text3); font-size: 11px; }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .content { padding: 28px 20px 60px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 540px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .topbar { padding: 0 16px; }
+  .topbar-module { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a href="#" class="topbar-brand">
+    <div class="topbar-logo">AP</div>
+    <span class="topbar-name">ALPOCKET</span>
+  </a>
+  <div class="topbar-divider"></div>
+  <span class="topbar-module">4Matka PRINT · Partner Onboarding</span>
+  <div class="topbar-right">
+    <span class="progress-label" id="progressLabel">0 / 13</span>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+</header>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <div class="success-title">Zgłoszenie przyjęte</div>
+  <div class="success-desc">Dane partnera produkcyjnego zostały zapisane w systemie WallStory. Nasz zespół przeanalizuje możliwości współpracy i skontaktuje się w ciągu 5 dni roboczych.</div>
+  <div class="success-id" id="successId">ID: —</div>
+</div>
+
+<div class="shell">
+
+  <!-- SIDEBAR NAV -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <span class="sidebar-label">Dane podstawowe</span>
+      <a class="nav-item active" href="#s1" onclick="setActive(this)">
+        <span class="nav-num">01</span> Dane firmy
+      </a>
+      <a class="nav-item" href="#s2" onclick="setActive(this)">
+        <span class="nav-num">02</span> Lokalizacja
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Technologia</span>
+      <a class="nav-item" href="#s3" onclick="setActive(this)">
+        <span class="nav-num">03</span> Technologie druku
+      </a>
+      <a class="nav-item" href="#s4" onclick="setActive(this)">
+        <span class="nav-num">04</span> Park maszynowy
+      </a>
+      <a class="nav-item" href="#s5" onclick="setActive(this)">
+        <span class="nav-num">05</span> Materiały
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Produkcja</span>
+      <a class="nav-item" href="#s6" onclick="setActive(this)">
+        <span class="nav-num">06</span> Możliwości
+      </a>
+      <a class="nav-item" href="#s7" onclick="setActive(this)">
+        <span class="nav-num">07</span> Usługi
+      </a>
+      <a class="nav-item" href="#s8" onclick="setActive(this)">
+        <span class="nav-num">08</span> Logistyka
+      </a>
+      <a class="nav-item" href="#s9" onclick="setActive(this)">
+        <span class="nav-num">09</span> Terminy
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Integracja & Portfolio</span>
+      <a class="nav-item" href="#s10" onclick="setActive(this)">
+        <span class="nav-num">10</span> Integracja API
+      </a>
+      <a class="nav-item" href="#s11" onclick="setActive(this)">
+        <span class="nav-num">11</span> Portfolio
+      </a>
+      <a class="nav-item" href="#s12" onclick="setActive(this)">
+        <span class="nav-num">12</span> Certyfikaty
+      </a>
+      <a class="nav-item" href="#s13" onclick="setActive(this)">
+        <span class="nav-num">13</span> Uwagi
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">WallStory · Sieć Partnerów Produkcyjnych</div>
+      <h1 class="hero-title">Kwalifikacja<br>partnera <span>produkcyjnego</span></h1>
+      <p class="hero-desc">
+        Formularz przeznaczony wyłącznie dla drukarni wielkoformatowych zainteresowanych realizacją zleceń
+        w ramach systemu WallStory. Wypełnienie wszystkich sekcji pozwoli nam precyzyjnie dopasować
+        zamówienia do Twoich możliwości technicznych.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">B2B ONBOARDING</span>
+        <span class="hero-tag">13 SEKCJI</span>
+        <span class="hero-tag">JSON READY</span>
+        <span class="hero-tag">WALLSTORY NETWORK</span>
+      </div>
+    </div>
+
+    <form id="partnerForm" novalidate>
+
+      <!-- ══ 01 DANE FIRMY ══════════════════════════════════════ -->
+      <div class="form-section" id="s1">
+        <div class="section-header">
+          <div class="section-num">01</div>
+          <div class="section-info">
+            <div class="section-title">Dane firmy</div>
+            <div class="section-subtitle">Identyfikacja podmiotu w systemie WallStory</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="gap-16">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="firma">Nazwa firmy <span class="req">*</span></label>
+              <input type="text" id="firma" name="firma" placeholder="np. Drukarnia Nowak Sp. z o.o." required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="nip">NIP <span class="req">*</span></label>
+              <div class="input-group">
+                <span class="input-prefix">PL</span>
+                <input type="text" id="nip" name="nip" placeholder="0000000000" maxlength="10" required>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="email">E-mail <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="kontakt@firma.pl" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="telefon">Telefon <span class="req">*</span></label>
+              <div class="input-group">
+                <span class="input-prefix">+48</span>
+                <input type="tel" id="telefon" name="telefon" placeholder="000 000 000" required>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="www">Strona WWW</label>
+              <div class="input-group">
+                <span class="input-prefix">https://</span>
+                <input type="text" id="www" name="www" placeholder="firma.pl">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="kontakt">Osoba kontaktowa <span class="req">*</span></label>
+              <input type="text" id="kontakt" name="kontakt" placeholder="Imię i nazwisko" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 02 LOKALIZACJA ═════════════════════════════════════ -->
+      <div class="form-section" id="s2">
+        <div class="section-header">
+          <div class="section-num">02</div>
+          <div class="section-info">
+            <div class="section-title">Lokalizacja</div>
+            <div class="section-subtitle">Adres zakładu produkcyjnego i zasięg działania</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="gap-16">
+          <div class="field">
+            <label class="field-label" for="adres">Adres zakładu <span class="req">*</span></label>
+            <input type="text" id="adres" name="adres" placeholder="ul. Przemysłowa 12, 00-000 Warszawa" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="wojewodztwo">Województwo <span class="req">*</span></label>
+              <select id="wojewodztwo" name="wojewodztwo" required>
+                <option value="">— wybierz —</option>
+                <option>dolnośląskie</option><option>kujawsko-pomorskie</option>
+                <option>lubelskie</option><option>lubuskie</option>
+                <option>łódzkie</option><option>małopolskie</option>
+                <option>mazowieckie</option><option>opolskie</option>
+                <option>podkarpackie</option><option>podlaskie</option>
+                <option>pomorskie</option><option>śląskie</option>
+                <option>świętokrzyskie</option><option>warmińsko-mazurskie</option>
+                <option>wielkopolskie</option><option>zachodniopomorskie</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="zasieg">Obszar działania <span class="req">*</span></label>
+              <select id="zasieg" name="zasieg" required>
+                <option value="">— wybierz —</option>
+                <option>lokalne (do 100 km)</option>
+                <option>regionalne (do 300 km)</option>
+                <option>ogólnopolskie</option>
+                <option>Europa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 03 TECHNOLOGIE ═════════════════════════════════════ -->
+      <div class="form-section" id="s3">
+        <div class="section-header">
+          <div class="section-num">03</div>
+          <div class="section-info">
+            <div class="section-title">Technologie druku</div>
+            <div class="section-subtitle">Zaznacz wszystkie obsługiwane technologie</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="tech" value="hp_latex"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">HP Latex</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="uv"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">UV</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="solvent"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Solvent</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="eco_solvent"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Eco Solvent</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="sublimacja"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Sublimacja</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="druk_bezposredni"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Druk bezpośredni</span></label>
+          <label class="check-item"><input type="checkbox" name="tech" value="inne"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Inne</span></label>
+        </div>
+
+        <div class="field mt-16">
+          <label class="field-label" for="tech_inne">Inne technologie — opis</label>
+          <input type="text" id="tech_inne" name="tech_inne" placeholder="np. druk lateksowy 3D, sitodruck…">
+        </div>
+      </div>
+
+      <!-- ══ 04 PARK MASZYNOWY ══════════════════════════════════ -->
+      <div class="form-section" id="s4">
+        <div class="section-header">
+          <div class="section-num">04</div>
+          <div class="section-info">
+            <div class="section-title">Park maszynowy</div>
+            <div class="section-subtitle">Lista urządzeń produkcyjnych — dodaj każdą maszynę osobno</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="machine-table-wrap">
+          <table class="machine-table">
+            <thead>
+              <tr>
+                <th>Producent</th>
+                <th>Model</th>
+                <th>Rok</th>
+                <th>Szer. robocza</th>
+                <th>Liczba szt.</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="machineRows">
+              <tr>
+                <td><input type="text" name="m_producent[]" placeholder="np. HP"></td>
+                <td><input type="text" name="m_model[]" placeholder="Latex 700W"></td>
+                <td><input type="text" name="m_rok[]" placeholder="2021" maxlength="4"></td>
+                <td><input type="text" name="m_szerokosc[]" placeholder="162 cm"></td>
+                <td><input type="number" name="m_liczba[]" placeholder="1" min="1" max="99" style="width:70px"></td>
+                <td><button type="button" class="machine-remove" onclick="removeRow(this)" title="Usuń">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="button" class="machine-add-row" onclick="addMachineRow()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Dodaj kolejne urządzenie
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ 05 MATERIAŁY ═══════════════════════════════════════ -->
+      <div class="form-section" id="s5">
+        <div class="section-header">
+          <div class="section-num">05</div>
+          <div class="section-info">
+            <div class="section-title">Materiały</div>
+            <div class="section-subtitle">Zaznacz podłoża które obsługujesz w produkcji</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="mat" value="tapeta_flizelinowa"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Tapeta flizelinowa</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="samoprzylepna"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Samoprzylepna</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="canvas"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Canvas</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="folia"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Folia</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="backlit"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Backlit</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="dibond"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Dibond</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="plexi"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Plexi</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="szklo"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Szkło</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="drewno"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Drewno</span></label>
+          <label class="check-item"><input type="checkbox" name="mat" value="inne_mat"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Inne</span></label>
+        </div>
+
+        <div class="field mt-16">
+          <label class="field-label" for="mat_inne">Inne materiały — opis</label>
+          <input type="text" id="mat_inne" name="mat_inne" placeholder="np. metal, ceramika, skóra…">
+        </div>
+      </div>
+
+      <!-- ══ 06 MOŻLIWOŚCI PRODUKCYJNE ══════════════════════════ -->
+      <div class="form-section" id="s6">
+        <div class="section-header">
+          <div class="section-num">06</div>
+          <div class="section-info">
+            <div class="section-title">Możliwości produkcyjne</div>
+            <div class="section-subtitle">Parametry techniczne parku maszynowego</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label class="field-label" for="max_szer">Maks. szerokość <span class="req">*</span></label>
+            <div class="input-group">
+              <input type="number" id="max_szer" name="max_szer" placeholder="320" min="1" max="9999" required>
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">cm</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="max_dl">Maks. długość</label>
+            <div class="input-group">
+              <input type="number" id="max_dl" name="max_dl" placeholder="50" min="1">
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">m</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="wydajnosc">Wydajność dzienna</label>
+            <div class="input-group">
+              <input type="number" id="wydajnosc" name="wydajnosc" placeholder="200" min="1">
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 07 USŁUGI ══════════════════════════════════════════ -->
+      <div class="form-section" id="s7">
+        <div class="section-header">
+          <div class="section-num">07</div>
+          <div class="section-info">
+            <div class="section-title">Usługi</div>
+            <div class="section-subtitle">Zakres oferowanych usług w ramach realizacji</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="usluga" value="druk"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Sam druk</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="ciecie"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Cięcie</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="laminowanie"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Laminowanie</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="pakowanie"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Pakowanie</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="wysylka"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Wysyłka</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="montaz"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Montaż</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="pomiary"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Pomiary</span></label>
+          <label class="check-item"><input type="checkbox" name="usluga" value="serwis"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Serwis</span></label>
+        </div>
+      </div>
+
+      <!-- ══ 08 LOGISTYKA ═══════════════════════════════════════ -->
+      <div class="form-section" id="s8">
+        <div class="section-header">
+          <div class="section-num">08</div>
+          <div class="section-info">
+            <div class="section-title">Logistyka</div>
+            <div class="section-subtitle">Model wysyłki i obsługi zamówień do klientów końcowych</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid-2">
+          <label class="check-item"><input type="checkbox" name="logistyka" value="white_label"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">White label</span></label>
+          <label class="check-item"><input type="checkbox" name="logistyka" value="dropshipping"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Dropshipping</span></label>
+          <label class="check-item"><input type="checkbox" name="logistyka" value="wlasny_transport"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Własny transport</span></label>
+          <label class="check-item"><input type="checkbox" name="logistyka" value="kurier"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Kurier</span></label>
+          <label class="check-item"><input type="checkbox" name="logistyka" value="odbior_osobisty"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Odbiór osobisty</span></label>
+        </div>
+      </div>
+
+      <!-- ══ 09 TERMINY ═════════════════════════════════════════ -->
+      <div class="form-section" id="s9">
+        <div class="section-header">
+          <div class="section-num">09</div>
+          <div class="section-info">
+            <div class="section-title">Terminy i minimalne zamówienie</div>
+            <div class="section-subtitle">Parametry realizacji dla systemu doboru partnerów</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label class="field-label" for="termin_std">Realizacja standardowa</label>
+            <div class="input-group">
+              <input type="number" id="termin_std" name="termin_std" placeholder="5" min="1">
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">dni rob.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="termin_exp">Ekspresowa</label>
+            <div class="input-group">
+              <input type="number" id="termin_exp" name="termin_exp" placeholder="2" min="1">
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">dni rob.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="min_zamowienie">Min. zamówienie</label>
+            <div class="input-group">
+              <input type="number" id="min_zamowienie" name="min_zamowienie" placeholder="1" min="1">
+              <span class="input-prefix" style="border-left:none;border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0">m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 10 INTEGRACJA ══════════════════════════════════════ -->
+      <div class="form-section" id="s10">
+        <div class="section-header">
+          <div class="section-num">10</div>
+          <div class="section-info">
+            <div class="section-title">Integracja</div>
+            <div class="section-subtitle">Preferowany sposób wymiany danych z systemem WallStory</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid-2">
+          <label class="check-item"><input type="checkbox" name="integracja" value="api"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">API (REST/JSON)</span></label>
+          <label class="check-item"><input type="checkbox" name="integracja" value="csv"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">CSV / Excel</span></label>
+          <label class="check-item"><input type="checkbox" name="integracja" value="email_int"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">E-mail</span></label>
+          <label class="check-item"><input type="checkbox" name="integracja" value="webhook"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Webhook</span></label>
+          <label class="check-item"><input type="checkbox" name="integracja" value="reczna"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Ręczna obsługa</span></label>
+        </div>
+
+        <div class="field mt-16">
+          <label class="field-label" for="api_url">Endpoint API / URL integracji</label>
+          <div class="input-group">
+            <span class="input-prefix">https://</span>
+            <input type="text" id="api_url" name="api_url" placeholder="api.firma.pl/orders">
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 11 PORTFOLIO ═══════════════════════════════════════ -->
+      <div class="form-section" id="s11">
+        <div class="section-header">
+          <div class="section-num">11</div>
+          <div class="section-info">
+            <div class="section-title">Portfolio</div>
+            <div class="section-subtitle">Przykłady realizacji i kanały mediów społecznościowych</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="gap-16">
+          <div class="field">
+            <label class="field-label">Zdjęcia realizacji</label>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" name="zdjecia" accept="image/*" multiple id="fileInput" onchange="handleFiles(this)">
+              <span class="upload-icon">🖼️</span>
+              <div class="upload-text">Przeciągnij zdjęcia lub kliknij aby wybrać</div>
+              <div class="upload-hint">PNG, JPG, WEBP · do 10 plików · max 20 MB łącznie</div>
+            </div>
+            <div class="upload-preview" id="uploadPreview"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="portfolio_url">Link do portfolio</label>
+              <div class="input-group">
+                <span class="input-prefix">https://</span>
+                <input type="text" id="portfolio_url" name="portfolio_url" placeholder="portfolio.firma.pl">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="instagram">Instagram</label>
+              <div class="input-group">
+                <span class="input-prefix">@</span>
+                <input type="text" id="instagram" name="instagram" placeholder="nazwa_profilu">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="facebook">Facebook</label>
+            <div class="input-group">
+              <span class="input-prefix">facebook.com/</span>
+              <input type="text" id="facebook" name="facebook" placeholder="strona-firmy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 12 CERTYFIKATY ═════════════════════════════════════ -->
+      <div class="form-section" id="s12">
+        <div class="section-header">
+          <div class="section-num">12</div>
+          <div class="section-info">
+            <div class="section-title">Certyfikaty</div>
+            <div class="section-subtitle">Posiadane certyfikaty i atesty jakościowe</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="cert" value="iso"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">ISO 9001</span></label>
+          <label class="check-item"><input type="checkbox" name="cert" value="fsc"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">FSC</span></label>
+          <label class="check-item"><input type="checkbox" name="cert" value="hp_cert"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">HP Certified</span></label>
+          <label class="check-item"><input type="checkbox" name="cert" value="inne_cert"><span class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1 4 4 7 9 1" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-label">Inne</span></label>
+        </div>
+
+        <div class="field mt-16">
+          <label class="field-label" for="cert_inne">Inne certyfikaty — opis</label>
+          <input type="text" id="cert_inne" name="cert_inne" placeholder="np. ISO 14001, Greenguard, Oeko-Tex…">
+        </div>
+      </div>
+
+      <!-- ══ 13 UWAGI ════════════════════════════════════════════ -->
+      <div class="form-section" id="s13">
+        <div class="section-header">
+          <div class="section-num">13</div>
+          <div class="section-info">
+            <div class="section-title">Uwagi dodatkowe</div>
+            <div class="section-subtitle">Informacje których nie obejmuje formularz</div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <div class="field">
+          <label class="field-label" for="uwagi">Uwagi, specjalizacje, dodatkowe możliwości</label>
+          <textarea id="uwagi" name="uwagi" rows="6" placeholder="np. specjalizujemy się w tapetach panoramicznych, posiadamy strefę montażową, realizujemy projekty na eksport, oferujemy archiwizację plików klientów…"></textarea>
+          <div class="field-hint">Opisz cokolwiek co może być istotne przy doborze do projektu WallStory</div>
+        </div>
+      </div>
+
+      <!-- ══ NOTICE & SUBMIT ════════════════════════════════════ -->
+      <div class="notice">
+        <strong>📋 Informacja o przetwarzaniu danych</strong>
+        Wypełnienie formularza nie oznacza automatycznego nawiązania współpracy. Dane zostaną wykorzystane wyłącznie do oceny możliwości technicznych oraz przyszłych projektów realizowanych w ramach systemu WallStory. Szczegóły współpracy ustalane są indywidualnie po pozytywnej weryfikacji kwalifikacyjnej.
+      </div>
+
+      <div class="submit-wrap">
+        <div class="submit-info">
+          <p>Pola oznaczone <span style="color:var(--accent)">*</span> są wymagane.</p>
+          <p>Dane przesyłane są szyfrowanym połączeniem HTTPS i przechowywane w systemie WallStory.</p>
+        </div>
+        <button type="submit" class="submit-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Wyślij zgłoszenie
+        </button>
+      </div>
+
+    </form>
+  </main>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   SIDEBAR ACTIVE STATE
+═══════════════════════════════════════════════════ */
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Intersection observer — highlight nav item on scroll
+const sections = document.querySelectorAll('.form-section');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => {
+        n.classList.remove('active');
+        if (n.getAttribute('href') === '#' + id) n.classList.add('active');
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+/* ═══════════════════════════════════════════════════
+   PROGRESS TRACKER
+═══════════════════════════════════════════════════ */
+function updateProgress() {
+  const total = 13;
+  const filled = new Set();
+
+  // Check required fields
+  document.querySelectorAll('[required]').forEach(input => {
+    if (input.value.trim()) {
+      // Find parent section
+      const sec = input.closest('.form-section');
+      if (sec) filled.add(sec.id);
+    }
+  });
+
+  // Check any checkbox/section touched
+  ['s3','s5','s7','s8','s10','s12'].forEach(id => {
+    const sec = document.getElementById(id);
+    if (sec && sec.querySelector('input[type="checkbox"]:checked')) filled.add(id);
+  });
+
+  // Machine table
+  const machineInput = document.querySelector('#machineRows input[name="m_producent[]"]');
+  if (machineInput && machineInput.value.trim()) filled.add('s4');
+
+  const pct = Math.round((filled.size / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = filled.size + ' / ' + total;
+
+  // Mark nav items done
+  navItems.forEach(n => {
+    const href = n.getAttribute('href').replace('#', '');
+    if (filled.has(href)) n.classList.add('done');
+    else n.classList.remove('done');
+  });
+}
+
+document.getElementById('partnerForm').addEventListener('input', updateProgress);
+document.getElementById('partnerForm').addEventListener('change', updateProgress);
+
+/* ═══════════════════════════════════════════════════
+   MACHINE TABLE — ADD / REMOVE ROWS
+═══════════════════════════════════════════════════ */
+function addMachineRow() {
+  const tbody = document.getElementById('machineRows');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" name="m_producent[]" placeholder="Producent"></td>
+    <td><input type="text" name="m_model[]" placeholder="Model"></td>
+    <td><input type="text" name="m_rok[]" placeholder="Rok" maxlength="4"></td>
+    <td><input type="text" name="m_szerokosc[]" placeholder="np. 162 cm"></td>
+    <td><input type="number" name="m_liczba[]" placeholder="1" min="1" max="99" style="width:70px"></td>
+    <td><button type="button" class="machine-remove" onclick="removeRow(this)" title="Usuń">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function removeRow(btn) {
+  const row = btn.closest('tr');
+  const tbody = document.getElementById('machineRows');
+  if (tbody.rows.length > 1) row.remove();
+}
+
+/* ═══════════════════════════════════════════════════
+   FILE UPLOAD PREVIEW
+═══════════════════════════════════════════════════ */
+function handleFiles(input) {
+  const preview = document.getElementById('uploadPreview');
+  preview.innerHTML = '';
+  Array.from(input.files).forEach(file => {
+    const thumb = document.createElement('div');
+    thumb.className = 'upload-thumb';
+    thumb.innerHTML = `📄 ${file.name} <span class="text-muted">(${(file.size/1024).toFixed(0)} KB)</span>`;
+    preview.appendChild(thumb);
+  });
+}
+
+// Drag and drop
+const zone = document.getElementById('uploadZone');
+['dragover','dragenter'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.remove('dragover'); }));
+zone.addEventListener('drop', ev => {
+  const dt = ev.dataTransfer;
+  if (dt.files.length) {
+    document.getElementById('fileInput').files = dt.files;
+    handleFiles(document.getElementById('fileInput'));
+  }
+});
+
+/* ═══════════════════════════════════════════════════
+   FORM SUBMIT — JSON PAYLOAD (API READY)
+═══════════════════════════════════════════════════ */
+document.getElementById('partnerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Collect all form data into a structured JSON object
+  const fd = new FormData(this);
+
+  // Helper: get all values for a checkbox group
+  const checkVals = name => fd.getAll(name);
+
+  // Build machines array from table
+  const machines = [];
+  const producers   = fd.getAll('m_producent[]');
+  const models      = fd.getAll('m_model[]');
+  const years       = fd.getAll('m_rok[]');
+  const widths      = fd.getAll('m_szerokosc[]');
+  const quantities  = fd.getAll('m_liczba[]');
+  producers.forEach((p, i) => {
+    if (p.trim()) machines.push({
+      producent: p,
+      model:     models[i]     || '',
+      rok:       years[i]      || '',
+      szerokosc: widths[i]     || '',
+      liczba:    quantities[i] || '1'
+    });
+  });
+
+  const payload = {
+    meta: {
+      source:    '4matka-print',
+      version:   '1.0',
+      timestamp: new Date().toISOString(),
+      id:        'WS-' + Date.now()
+    },
+    firma: {
+      nazwa:   fd.get('firma'),
+      nip:     fd.get('nip'),
+      email:   fd.get('email'),
+      telefon: fd.get('telefon'),
+      www:     fd.get('www'),
+      kontakt: fd.get('kontakt')
+    },
+    lokalizacja: {
+      adres:       fd.get('adres'),
+      wojewodztwo: fd.get('wojewodztwo'),
+      zasieg:      fd.get('zasieg')
+    },
+    technologie: checkVals('tech'),
+    tech_inne:   fd.get('tech_inne'),
+    maszyny:     machines,
+    materialy:   checkVals('mat'),
+    mat_inne:    fd.get('mat_inne'),
+    mozliwosci: {
+      max_szerokosc: fd.get('max_szer'),
+      max_dlugosc:   fd.get('max_dl'),
+      wydajnosc_dziennie: fd.get('wydajnosc')
+    },
+    uslugi:    checkVals('usluga'),
+    logistyka: checkVals('logistyka'),
+    terminy: {
+      standardowy: fd.get('termin_std'),
+      ekspres:     fd.get('termin_exp'),
+      min_zamowienie: fd.get('min_zamowienie')
+    },
+    integracja:     checkVals('integracja'),
+    api_url:        fd.get('api_url'),
+    portfolio: {
+      url:       fd.get('portfolio_url'),
+      instagram: fd.get('instagram'),
+      facebook:  fd.get('facebook')
+    },
+    certyfikaty: checkVals('cert'),
+    cert_inne:   fd.get('cert_inne'),
+    uwagi:       fd.get('uwagi')
+  };
+
+  // Log payload (replace with fetch() to API endpoint)
+  console.log('📦 WallStory Partner Payload:', JSON.stringify(payload, null, 2));
+
+  /*
+  // ── UNCOMMENT TO SEND TO API ──────────────────────
+  fetch('https://api.wallstory.pl/partners/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-WS-Version': '1.0' },
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(data => showSuccess(payload.meta.id))
+  .catch(err => console.error(err));
+  */
+
+  showSuccess(payload.meta.id);
+});
+
+function showSuccess(id) {
+  document.getElementById('successId').textContent = 'ID zgłoszenia: ' + id;
+  document.getElementById('successOverlay').classList.add('show');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
